@@ -7,8 +7,6 @@ input_file = "input_1.txt"
 
 data = pd.read_csv(input_file, sep=" ", header=None)
 
-#res = data.value_counts()[:3].values.prod()
-
 res = data.value_counts().index.get_level_values(0)[:3].to_numpy().prod()
 
 print(f"The result of the product of the three most common numbers is: {res}")
